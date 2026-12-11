@@ -43,7 +43,7 @@ The full methodology (conceptual model, star schema, attribute trees, ETL steps)
 
 ## Tech Stack
 
-Python · Pandas · SQLite · Plotly · Streamlit
+Python · Pandas · SQLite · Plotly · Streamlit · Tableau Prep
 
 ## Run Locally
 
