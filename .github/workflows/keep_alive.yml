@@ -2,27 +2,22 @@ name: Keep Streamlit App Alive
 
 on:
   schedule:
-    - cron: '0 */12 * * *' # Esegue ogni 12 ore (00:00 e 12:00 UTC)
-  workflow_dispatch:       # Permette di avviarlo manualmente per testarlo
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
 
 jobs:
   wake-up:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'
-
       - name: Install Playwright
         run: |
-          pip install playwright
-          playwright install chromium
+          python3 -m pip install playwright
+          python3 -m playwright install chromium
 
       - name: Visit Streamlit App
         run: |
-          python - << 'EOF'
+          python3 - << 'EOF'
           from playwright.sync_api import sync_playwright
           import time
 
